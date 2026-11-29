@@ -1,0 +1,519 @@
+@import "tailwindcss" source(none);
+@source "../../index.html";
+@source "../";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * ZERO-GRAM Complete Design & Motion System
+ * Combines:
+ *  - Design.md + ref1.mp4 (Eclipse Space kinetic typography & constellation) + ref2.mp4 (Oryzo rainbow edge, split accordion, caloric slider)
+ *  - Apple iOS 18 SwiftUI System Materials (PWA Resident & Guardian)
+ *  - unslop Graphite/Ink Telemetry Ramp (DLH Mission-Control Dashboard)
+ */
+
+@theme {
+  /* Primitives */
+  --color-electric-500: #2938ff;
+  --color-electric-600: #0a0cff;
+  --color-electric-700: #0507c9;
+
+  --color-ios-blue: #0a84ff;
+  --color-ios-green: #30d158;
+  --color-ios-indigo: #5e5ce6;
+  --color-ios-orange: #ff9f0a;
+  --color-ios-pink: #ff375f;
+  --color-ios-teal: #64d2ff;
+
+  --color-obsidian: #000000;
+  --color-emerald-500: #10b981;
+  --color-emerald-700: #047857;
+  --color-emerald-50: #ecfdf5;
+  --color-amber-500: #f59e0b;
+  --color-amber-700: #b45309;
+  --color-amber-50: #fffbeb;
+  --color-crimson-600: #e5484d;
+  --color-crimson-50: #fef2f2;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, Inter, system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-display: "Arial Black", Impact, Inter, sans-serif;
+
+  --text-micro: 0.6875rem;
+  --text-dock: 0.75rem;
+  --text-caption: 0.8125rem;
+  --text-footnote: 0.875rem;
+  --text-body: 0.9375rem;
+  --text-card-title: 1.125rem;
+  --text-logo: 1.125rem;
+  --text-panel-title: 1.375rem;
+  --text-section: clamp(1.75rem, 3.6vw, 2.75rem);
+  --text-statement: clamp(2.1rem, 5vw, 4.25rem);
+  --text-metric-done: 3.25rem;
+  --text-metric: 3.5rem;
+  --text-hero: clamp(2.6rem, 6.2vw, 5.1rem);
+
+  --tracking-hero: -0.042em;
+  --tracking-heading: -0.025em;
+  --tracking-caps: 0.08em;
+
+  --spacing-page-x: 1.5rem;
+  --spacing-tap: 2.75rem;
+  --spacing-tap-lg: 3rem;
+
+  --container-narrow: 44rem;
+  --container-wrap: 72rem;
+  --container-wide: 82rem;
+
+  --radius-xs: 0.375rem;
+  --radius-btn: 0.625rem;
+  --radius-sm: 0.625rem;
+  --radius-crt: 0.75rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1rem;
+  --radius-card: 1.25rem;
+  --radius-sheet: 1.375rem;
+  --radius-panel: 1.625rem;
+  --radius-device: 2.625rem;
+  --radius-pill: 9999px;
+
+  --shadow-dock: 0 12px 34px rgba(5, 7, 30, 0.22);
+  --shadow-card: 0 16px 38px -20px rgba(5, 7, 45, 0.18);
+  --shadow-faq: 0 22px 48px -26px rgba(5, 7, 45, 0.22);
+  --shadow-ios: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-bright: var(--brand-bright);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-subtle: var(--subtle);
+  --color-mist: var(--mist);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-canvas-dark: #000000;
+  --color-crt: #090b10;
+  --color-code-bg: #0d1017;
+  --color-code-fg: #d5dce8;
+  --color-code-key: #8ea2ff;
+  --color-code-mint: #5eead4;
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-ios-bg: var(--ios-bg);
+  --color-ios-card: var(--ios-card);
+  --color-ios-elevated: var(--ios-elevated);
+  --color-ios-separator: var(--ios-separator);
+  --color-glow-primary: var(--glow-primary);
+  --color-glow-secondary: var(--glow-secondary);
+  --color-glow-highlight: var(--glow-highlight);
+  --color-glow-check: var(--glow-check);
+}
+
+:root {
+  color-scheme: light;
+  --brand: #0a0cff;
+  --brand-deep: #0507c9;
+  --brand-bright: #2430ff;
+  --ink: #0b0d14;
+  --paper: #ffffff;
+  --subtle: #f5f6fa;
+  --mist: #eceef5;
+  --sand: #efece6;
+  --line: rgba(11, 13, 20, 0.1);
+  --muted: #5b6275;
+
+  --ok: #059669;
+  --ok-bg: rgba(16, 185, 129, 0.12);
+  --warn: #d97706;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.12);
+
+  /* SwiftUI Light Grouped Palette */
+  --ios-bg: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-elevated: #e5e5ea;
+  --ios-separator: rgba(60, 60, 67, 0.14);
+
+  /* Rainbow Spectrum Cycle Defaults */
+  --glow-primary: #14f1d0;
+  --glow-secondary: #ff3d81;
+  --glow-highlight: #fff2b2;
+  --glow-check: #2cf0d0;
+}
+
+html.dark {
+  color-scheme: dark;
+  --brand: #3b63ff;
+  --brand-deep: #1d3fe8;
+  --brand-bright: #4f75ff;
+  --ink: #eef0f6;
+  --paper: #11131a;
+  --subtle: #0a0c11;
+  --mist: #191c26;
+  --sand: #171922;
+  --line: rgba(238, 240, 246, 0.1);
+  --muted: #8f96aa;
+
+  --ok: #34d399;
+  --ok-bg: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --warn-bg: rgba(251, 191, 36, 0.15);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.15);
+
+  /* SwiftUI OLED Dark Grouped Palette */
+  --ios-bg: #000000;
+  --ios-card: #1c1c1e;
+  --ios-elevated: #2c2c2e;
+  --ios-separator: rgba(255, 255, 255, 0.11);
+}
+
+/* Auto-cycling Rainbow Spectrum Palettes (triggered on every swipe-up deposit) */
+[data-rainbow-step="0"] {
+  --glow-primary: #14f1d0;
+  --glow-secondary: #3b82f6;
+  --glow-highlight: #d6fff6;
+  --glow-check: #2cf0d0;
+}
+[data-rainbow-step="1"] {
+  --glow-primary: #ff7a59;
+  --glow-secondary: #ff3d81;
+  --glow-highlight: #ffe29a;
+  --glow-check: #ffb020;
+}
+[data-rainbow-step="2"] {
+  --glow-primary: #38bdf8;
+  --glow-secondary: #34d399;
+  --glow-highlight: #e0f2fe;
+  --glow-check: #38bdf8;
+}
+[data-rainbow-step="3"] {
+  --glow-primary: #f59e0b;
+  --glow-secondary: #ec4899;
+  --glow-highlight: #fef3c7;
+  --glow-check: #fbbf24;
+}
+
+@keyframes zg-rainbow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zg-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes zg-orb-pulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.76;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes zg-ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes zg-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes zg-scan-sweep {
+  0%,
+  100% {
+    transform: translate3d(0, 4px, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(0, 56px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes zg-radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zg-aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(-3%, -2%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08) rotate(6deg);
+  }
+}
+
+@keyframes zg-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    scroll-margin-top: 5.5rem;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  select {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.25;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Full Rainbow Iridescent Conic Ring (Tidesend + Oryzo ref2) */
+.zg-rainbow-ring {
+  background: conic-gradient(
+    from 0deg,
+    #14f1d0 0deg,
+    #38bdf8 60deg,
+    #3b82f6 120deg,
+    #ff3d81 185deg,
+    #ff7a59 245deg,
+    #ffb020 305deg,
+    #14f1d0 360deg
+  );
+  animation: zg-rainbow-spin 7s linear infinite;
+}
+
+.zg-shimmer-rainbow {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    #14f1d0 28%,
+    #ff7a59 52%,
+    #ffe066 74%,
+    rgba(255, 255, 255, 0.5) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: zg-shimmer 2s linear infinite;
+}
+
+.zg-orb-pulse {
+  animation: zg-orb-pulse 2.2s ease-in-out infinite;
+}
+
+.zg-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: zg-ticker 30s linear infinite;
+}
+
+/* Infinite Looping Artifact Carousel Track (Pauses gracefully on hover) */
+.zg-carousel-loop {
+  display: flex;
+  width: max-content;
+  animation: zg-ticker 38s linear infinite;
+}
+.zg-carousel-loop:hover,
+.zg-carousel-loop:focus-within {
+  animation-play-state: paused;
+}
+
+.zg-aurora-blob {
+  animation: zg-aurora-drift 15s ease-in-out infinite;
+}
+
+.zg-orbit-cw {
+  animation: zg-radar-spin 46s linear infinite;
+}
+
+.zg-orbit-ccw {
+  animation: zg-orbit-reverse 64s linear infinite;
+}
+
+/* Supple Organic Glass-Gradient Card Surface (Replaces rigid 1px boxes) */
+.zg-fluid-card {
+  position: relative;
+  border-radius: 1.875rem;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--paper) 84%, rgba(255, 255, 255, 0.1)) 0%,
+    color-mix(in srgb, var(--subtle) 68%, transparent) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--line) 68%, rgba(99, 102, 241, 0.16));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 22px 50px -26px rgba(6, 10, 42, 0.28);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zg-fluid-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(20, 241, 208, 0.11),
+    rgba(59, 99, 255, 0.06) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.zg-fluid-card:hover {
+  transform: translate3d(0, -5px, 0) scale(1.006);
+  border-color: color-mix(in srgb, var(--brand) 42%, var(--line));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 30px 64px -26px rgba(10, 12, 255, 0.24);
+}
+.zg-fluid-card:hover::before {
+  opacity: 1;
+}
+
+.zg-edge-fade-x {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 6%,
+    #000000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 6%,
+    #000000 94%,
+    transparent 100%
+  );
+}
+
+.zg-float-artifact {
+  animation: zg-float-slow 5.6s ease-in-out infinite;
+}
+
+.zg-scan-line {
+  animation: zg-scan-sweep 2.4s ease-in-out infinite;
+}
+
+.zg-radar-sweep {
+  animation: zg-radar-spin 8s linear infinite;
+}
+
+.zg-crt-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.04) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+/* Tactile Spring Button Micro-Interaction */
+.zg-btn-spring {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zg-btn-spring:hover:not(:disabled) {
+  transform: translate3d(0, -2px, 0);
+}
+.zg-btn-spring:active:not(:disabled) {
+  transform: translate3d(0, 0, 0) scale(0.97);
+}
+
+/* Engineering Cutting-Mat Subtle Ruler Grid (ref2.mp4) */
+.zg-ruler-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* SwiftUI Glass Material */
+.swift-material {
+  background-color: color-mix(in srgb, var(--ios-card) 82%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+}

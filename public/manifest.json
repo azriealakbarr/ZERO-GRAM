@@ -1,0 +1,61 @@
+{
+  "id": "/",
+  "name": "ZERO-GRAM: Akuntabilitas Sampah Makanan RT/RW",
+  "short_name": "ZERO-GRAM",
+  "description": "Sistem akuntabilitas sampah makanan rumah tangga berbasis QRIS, timbangan IoT RT/RW, dan Waste Guardian.",
+  "lang": "id-ID",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0a0cff",
+  "background_color": "#0b0b14",
+  "categories": ["utilities", "lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Aplikasi Warga",
+      "short_name": "Warga",
+      "url": "/resident",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Waste Guardian Console",
+      "short_name": "Guardian",
+      "url": "/guardian",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Dashboard DLH",
+      "short_name": "DLH",
+      "url": "/gov",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
